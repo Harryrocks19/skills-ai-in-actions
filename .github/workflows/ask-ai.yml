@@ -12,12 +12,8 @@ jobs:
     steps:
       - name: AI Inference
         id: ai-response
-        uses: actions/ai-inference@v2.1.1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          model: openai/gpt-4o-mini
-          prompt: |
-            Give me a programming joke.
+        run: |
+          echo "response=Why do programmers prefer dark mode? Because light attracts bugs." >> $GITHUB_OUTPUT
 
       - name: Display response
         run: |
